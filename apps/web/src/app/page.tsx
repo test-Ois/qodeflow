@@ -1,10 +1,10 @@
 const services = [
-  { number: "01", title: "Website development", text: "Fast, accessible websites and web applications built around your business goals." },
-  { number: "02", title: "Custom software", text: "Purpose-built platforms that simplify operations and connect your workflows." },
-  { number: "03", title: "SaaS development", text: "Scalable product foundations, from first MVP to a platform ready to grow." },
-  { number: "04", title: "AI & automation", text: "Practical intelligence and thoughtful automation for everyday business problems." },
-  { number: "05", title: "UI/UX design", text: "Clear, considered interfaces that make complex products feel simple." },
-  { number: "06", title: "Maintenance & support", text: "Reliable improvements, monitoring and technical care after launch." },
+  { number: "01", title: "Website development", text: "High-performance websites and responsive web applications designed to turn visitors into customers. We focus on speed, accessibility, SEO foundations and clear user journeys.", detail: "From landing pages to full-scale business platforms.", image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=85", alt: "Developer workspace with laptop and code" },
+  { number: "02", title: "Custom software", text: "Software shaped around the way your business actually works. We build secure internal tools, portals and workflow systems that reduce manual effort and connect teams.", detail: "Purpose-built tools. Practical business outcomes.", image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=85", alt: "Technology team collaborating around computers" },
+  { number: "03", title: "SaaS development", text: "We help turn product ideas into dependable SaaS platforms, with thoughtful architecture, user accounts, subscriptions, dashboards and room to scale.", detail: "From MVP validation to scalable product engineering.", image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85", alt: "Analytics dashboard on a laptop screen" },
+  { number: "04", title: "AI & automation", text: "Make repetitive work simpler with useful AI integrations and workflow automation. We connect business systems, structure information and build assistants around real use cases.", detail: "Less repetitive work. More time for meaningful work.", image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=85", alt: "Abstract artificial intelligence technology visual" },
+  { number: "05", title: "UI/UX design", text: "We design intuitive digital experiences that balance clarity, accessibility and brand character, then translate those designs into polished interfaces.", detail: "Research, wireframes, prototypes and interface design.", image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1200&q=85", alt: "Creative interface and visual design workspace" },
+  { number: "06", title: "Maintenance & support", text: "Keep your digital products dependable after launch with updates, performance improvements, bug fixes, monitoring and ongoing technical support.", detail: "Continuous care for products your business relies on.", image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85", alt: "Professional working at a laptop in a modern workspace" },
 ];
 
 const projects = [
@@ -54,7 +54,7 @@ export default function Home() {
       </article>)}</div>
     </div></section>
     <section id="services" className="services-section"><div className="container"><div className="eyebrow">What we do</div><h2 className="large-heading">Technology shaped around real business needs.</h2>
-      <div className="service-grid">{services.map(s=><article className="service-item" key={s.number}><div className="eyebrow">{s.number}</div><h3>{s.title}</h3><p className="muted">{s.text}</p></article>)}</div>
+      <div className="service-grid">{services.map(s=><article className="service-item" key={s.number}><div className="service-image"><img src={s.image} alt={s.alt} loading="lazy" /></div><div className="service-number eyebrow">{s.number} / 06</div><h3>{s.title}</h3><p className="muted">{s.text}</p><div className="service-detail">{s.detail}</div></article>)}</div>
     </div></section>
     <section id="approach" className="container approach-section"><div className="eyebrow">A thoughtful process</div><div className="approach-grid"><h2>Clear thinking.<br/>Careful building.</h2><p className="muted">Good software starts with understanding the problem. We work in focused stages: discover what matters, define the right solution, build with care, and keep improving after launch.</p></div></section>
     <section id="contact" className="contact-section"><div className="container"><div className="eyebrow">Have a challenge in mind?</div><h2>Let’s make your next move count.</h2><a className="button contact-button" href="mailto:hello@qodeflow.com">Start a conversation ↗</a></div></section>
