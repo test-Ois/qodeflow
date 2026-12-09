@@ -1,0 +1,17 @@
+{
+  "name": "qodeflow",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace @qodeflow/web",
+    "build:web": "npm run build --workspace @qodeflow/web",
+    "lint:web": "npm run lint --workspace @qodeflow/web"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}
