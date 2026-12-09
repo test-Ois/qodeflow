@@ -1,4 +1,4 @@
-import HeroMesh from "../components/HeroMesh";
+import HeroGalaxy from "../components/HeroGalaxy";
 
 const services = [
   { number: "01", title: "Website development", text: "High-performance websites and responsive web applications designed to turn visitors into customers. We focus on speed, accessibility, SEO foundations and clear user journeys.", detail: "From landing pages to full-scale business platforms.", image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=85", alt: "Developer workspace with laptop and code" },
@@ -40,7 +40,7 @@ export default function Home() {
       <a className="button button-ghost" href="#contact">Start a project <span aria-hidden>↗</span></a>
     </nav></header>
     <section className="container hero">
-      <HeroMesh />
+      <HeroGalaxy />
       <div className="hero-content">
       <div className="hero-badge"><span className="hero-badge-dot" /> DIGITAL PRODUCTS · BUILT WITH INTELLIGENCE</div>
       <div className="eyebrow">Software development · Digital solutions</div>
