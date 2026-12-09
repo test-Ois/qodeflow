@@ -33,7 +33,7 @@ const projects = [
 export default function Home() {
   return <main>
     <header className="site-header"><nav className="container nav-row">
-      <a href="#" aria-label="Qodeflow home" className="brand">qodeflow<span>.</span></a>
+      <a href="#" aria-label="Qodeflow Technologies home" className="brand"><img src="/qodeflow-logo.svg" alt="Qodeflow Technologies" /></a>
       <div className="nav-links"><a href="#work">Work</a><a href="#services">Services</a><a href="#approach">Approach</a><a href="#contact">Contact</a></div>
       <a className="button button-ghost" href="#contact">Start a project <span aria-hidden>↗</span></a>
     </nav></header>
