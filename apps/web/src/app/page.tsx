@@ -1,3 +1,5 @@
+import HeroMesh from "../components/HeroMesh";
+
 const services = [
   { number: "01", title: "Website development", text: "High-performance websites and responsive web applications designed to turn visitors into customers. We focus on speed, accessibility, SEO foundations and clear user journeys.", detail: "From landing pages to full-scale business platforms.", image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=85", alt: "Developer workspace with laptop and code" },
   { number: "02", title: "Custom software", text: "Software shaped around the way your business actually works. We build secure internal tools, portals and workflow systems that reduce manual effort and connect teams.", detail: "Purpose-built tools. Practical business outcomes.", image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=85", alt: "Technology team collaborating around computers" },
@@ -38,10 +40,14 @@ export default function Home() {
       <a className="button button-ghost" href="#contact">Start a project <span aria-hidden>↗</span></a>
     </nav></header>
     <section className="container hero">
+      <HeroMesh />
+      <div className="hero-content">
+      <div className="hero-badge"><span className="hero-badge-dot" /> DIGITAL PRODUCTS · BUILT WITH INTELLIGENCE</div>
       <div className="eyebrow">Software development · Digital solutions</div>
       <h1>Engineering<br/><span>what’s next.</span></h1>
       <div className="hero-bottom"><p className="muted">We turn ambitious ideas into reliable digital products. From custom web platforms to intelligent software, we build technology that moves businesses forward.</p><a className="button" href="#work">Explore our work <span aria-hidden>↓</span></a></div>
       <div className="hero-foot"><span>STRATEGY · DESIGN · ENGINEERING</span><span>BUILT FOR WHAT’S NEXT</span></div>
+      </div>
     </section>
     <section id="work" className="work-section"><div className="container">
       <div className="section-heading"><div><div className="eyebrow">Selected work</div><h2>Built with purpose.</h2></div><p className="muted">A selection of client work and an active product engagement. More case studies will be added as projects are approved for publication.</p></div>
