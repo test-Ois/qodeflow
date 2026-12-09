@@ -46,7 +46,6 @@ export default function Home() {
       <div className="eyebrow">Software development · Digital solutions</div>
       <h1>Engineering<br/><span>what’s next.</span></h1>
       <div className="hero-bottom"><p className="muted">We turn ambitious ideas into reliable digital products. From custom web platforms to intelligent software, we build technology that moves businesses forward.</p><a className="button" href="#work">Explore our work <span aria-hidden>↓</span></a></div>
-      <div className="hero-foot"><span>STRATEGY · DESIGN · ENGINEERING</span><span>BUILT FOR WHAT’S NEXT</span></div>
       </div>
     </section>
     <section id="work" className="work-section"><div className="container">
