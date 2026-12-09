@@ -38,12 +38,12 @@ export default function HeroMesh() {
 
     const draw = () => {
       context.clearRect(0, 0, width, height);
-      const horizon = height * 0.34;
+      const horizon = height * 0.43;
       const perspective = width < 700 ? 440 : 560;
       const time = frame * 0.012;
       const project = (x: number, z: number) => {
-        const wave = Math.sin(x * 0.012 + time) * 18 + Math.cos(z * 0.018 - time * 0.7) * 13;
-        const depth = z + 145;
+        const wave = Math.sin(x * 0.012 + time) * 24 + Math.cos(z * 0.018 - time * 0.7) * 16;
+        const depth = z + 190;
         const scale = perspective / (perspective + depth);
         return {
           x: width / 2 + x * scale,
@@ -87,8 +87,8 @@ export default function HeroMesh() {
         context.fill();
       }
 
-      const glow = context.createRadialGradient(width * 0.5, height * 0.22, 0, width * 0.5, height * 0.22, width * 0.25);
-      glow.addColorStop(0, "rgba(220,228,240,0.15)");
+      const glow = context.createRadialGradient(width * 0.5, height * 0.28, 0, width * 0.5, height * 0.28, width * 0.20);
+      glow.addColorStop(0, "rgba(220,228,240,0.07)");
       glow.addColorStop(1, "rgba(220,228,240,0)");
       context.fillStyle = glow;
       context.fillRect(0, 0, width, height * 0.65);
