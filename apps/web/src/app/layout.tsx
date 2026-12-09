@@ -4,6 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: { default: "Qodeflow Technologies | Engineering What’s Next", template: "%s | Qodeflow" },
   description: "We design, build, and scale modern digital products, custom software, and intelligent business solutions.",
+  icons: { icon: "/favicon.svg" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
