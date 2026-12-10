@@ -27,15 +27,15 @@ export default function HeroGalaxy() {
         let renderer: InstanceType<typeof THREE.WebGLRenderer>;
         try {
           renderer = new THREE.WebGLRenderer({
-            antialias: true,
+            antialias: window.matchMedia("(min-width: 768px)").matches,
             alpha: true,
-            powerPreference: "high-performance",
+            powerPreference: "low-power",
           });
         } catch {
           return;
         }
 
-        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, window.matchMedia("(max-width: 767px)").matches ? 1.25 : 1.5);
         renderer.setPixelRatio(pixelRatio);
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.AgXToneMapping;
@@ -210,14 +210,18 @@ export default function HeroGalaxy() {
 
         let lastTime = performance.now();
         let isHidden = document.hidden;
-        const handleVisibilityChange = () => {
-          isHidden = document.hidden;
-          if (isHidden) {
+        let isInView = true;
+        const syncAnimationLoop = () => {
+          if (isHidden || !isInView) {
             renderer.setAnimationLoop(null);
           } else {
             lastTime = performance.now();
             renderer.setAnimationLoop(animate);
           }
+        };
+        const handleVisibilityChange = () => {
+          isHidden = document.hidden;
+          syncAnimationLoop();
         };
         document.addEventListener("visibilitychange", handleVisibilityChange);
 
@@ -402,13 +406,21 @@ export default function HeroGalaxy() {
           renderer.render(universe.scene, camera);
         };
 
+        const intersectionObserver = new IntersectionObserver(
+          ([entry]) => {
+            isInView = entry.isIntersecting;
+            syncAnimationLoop();
+          },
+          { threshold: 0, rootMargin: "80px 0px" }
+        );
+        intersectionObserver.observe(container);
+
         setWebglReady(true);
-        if (!isHidden) {
-          renderer.setAnimationLoop(animate);
-        }
+        syncAnimationLoop();
 
         cleanupFn = () => {
           renderer.setAnimationLoop(null);
+          intersectionObserver.disconnect();
           resizeObserver.disconnect();
           motionQuery.removeEventListener("change", handleMotionChange);
           document.removeEventListener("visibilitychange", handleVisibilityChange);
