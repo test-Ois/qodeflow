@@ -5,7 +5,7 @@ import SmoothScroll from "../components/SmoothScroll";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Qodeflow Technologies | Engineering What’s Next", template: "%s | Qodeflow" },
+  title: { default: "QodeFlow Innovation Engine | Engineering What’s Next", template: "%s | QodeFlow Innovation Engine" },
   description: "We design, build and scale digital products, custom software and intelligent business solutions",
   icons: { icon: "/favicon.svg" },
 };
