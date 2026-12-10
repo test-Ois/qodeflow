@@ -20,7 +20,6 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
 
     return () => {
       cancelFrame(update);
-      lenisRef.current?.lenis?.destroy();
     };
   }, []);
 
