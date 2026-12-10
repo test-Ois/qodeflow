@@ -12,7 +12,7 @@ export default function ScrollReveal() {
       return;
     }
 
-    document.documentElement.classList.add("scroll-reveal-ready");
+    targets.forEach((target) => target.classList.add("is-reveal-pending"));
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -21,15 +21,15 @@ export default function ScrollReveal() {
         observer.unobserve(entry.target);
       });
     }, {
-      threshold: 0.12,
-      rootMargin: "0px 0px -7% 0px",
+      threshold: 0.04,
+      rootMargin: "0px 0px -10% 0px",
     });
 
     targets.forEach((target) => observer.observe(target));
 
     return () => {
       observer.disconnect();
-      document.documentElement.classList.remove("scroll-reveal-ready");
+      targets.forEach((target) => target.classList.remove("is-reveal-pending"));
     };
   }, []);
 
