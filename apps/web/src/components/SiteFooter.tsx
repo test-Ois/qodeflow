@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ComponentType, SVGProps } from "react";
 import { siteConfig, type SocialPlatform } from "../lib/site";
 import BackToTopButton from "./BackToTopButton";
+import QodeflowWordmark from "./QodeflowWordmark";
 import { GitHubIcon, InstagramIcon, LinkedInIcon, XIcon } from "./BrandIcons";
 
 const SOCIAL_ICON_MAP: Record<SocialPlatform, ComponentType<SVGProps<SVGSVGElement>>> = {
@@ -20,7 +21,7 @@ export default function SiteFooter() {
         <div className="footer-grid">
           <div className="footer-brand">
             <Link href="/" aria-label="Qodeflow Technologies home" className="footer-logo">
-              <img src="/qodeflow-logo.svg" alt="Qodeflow Technologies" />
+              <QodeflowWordmark className="qodeflow-wordmark-footer" />
             </Link>
             <p className="footer-tagline">{siteConfig.tagline}</p>
           </div>
