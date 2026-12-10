@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-const letters = ["Q", "o", "d", "e", "f", "l", "o", "w"];
+const letters = ["Q", "o", "d", "e", "F", "l", "o", "w"];
 
 type QodeflowWordmarkProps = {
   className?: string;
