@@ -66,7 +66,7 @@ export default function Home() {
     <section id="approach" className="container approach-section"><div className="eyebrow">A thoughtful process</div><div className="approach-grid"><h2>Clear thinking<br/>Careful building</h2><p className="muted">Good software starts with understanding the problem. We discover what matters, define the right solution, build with care and keep improving after launch</p></div></section>
     <section id="pricing" className="pricing-overview-section" aria-labelledby="pricing-overview-heading">
       <div className="container">
-        <div className="pricing-overview-kicker"><span>QODEFLOW / INVESTMENT</span><span>01 — 03</span></div>
+        <div className="pricing-overview-kicker"><span>PROJECT INVESTMENT</span><span>BUILT AROUND YOUR GOALS</span></div>
         <div className="pricing-overview-header">
           <div><div className="eyebrow">SERVICES &amp; STARTING PRICES</div><h2 id="pricing-overview-heading">Thoughtful solutions<br /><span>Clear pricing</span></h2></div>
           <p className="muted">Flexible starting points for businesses at every stage, with the scope shaped around what you actually need</p>
@@ -74,7 +74,7 @@ export default function Home() {
         <div className="pricing-preview-grid">
           {pricingPreviews.map((item, index) => (
             <article className={`pricing-preview-card pricing-preview-card-${index + 1}`} key={item.title}>
-              <div className="pricing-preview-card-top"><span>0{index + 1} / QODEFLOW</span><span aria-hidden="true">↗</span></div>
+              <div className="pricing-preview-card-top"><span>QODEFLOW SERVICES</span><span aria-hidden="true">↗</span></div>
               <div className="pricing-preview-card-body"><h3>{item.title}</h3><p className="pricing-preview-price"><small>Starting at</small>{item.price.replace("Starting at ", "")}</p></div>
               <div className="pricing-preview-card-bottom"><span>{["Web experiences","Built around your workflow","Products made to scale"][index]}</span><span className="pricing-preview-line" /></div>
             </article>
@@ -86,8 +86,8 @@ export default function Home() {
     <section id="contact" className="contact-section" aria-labelledby="contact-heading">
       <div className="container contact-shell">
         <div className="contact-eyebrow">QODEFLOW <span>—</span> LET’S TALK</div>
-        <h2 id="contact-heading">Have an idea?<br /><span>Let’s make it happen.</span></h2>
-        <p className="contact-supporting">Have a project in mind? Let’s discuss your vision and turn it into a reliable digital experience.</p>
+        <h2 id="contact-heading">Have an idea?<br /><span>Let’s make it happen</span></h2>
+        <p className="contact-supporting">Have a project in mind? Let’s discuss your vision and turn it into a reliable digital experience</p>
         <div className="contact-actions">
           <a className="contact-action contact-action-primary" href={siteConfig.whatsappConversationUrl} target="_blank" rel="noopener noreferrer">
             <span><strong>Start a conversation</strong><small>Let’s discuss your project</small></span><span className="contact-action-arrow" aria-hidden="true">↗</span>
