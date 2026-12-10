@@ -12,7 +12,6 @@
 .qodeflow-wordmark-type{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}
 .qodeflow-wordmark-name{display:flex;align-items:center;font-size:25px;line-height:1;font-weight:600;letter-spacing:-1.25px}
 .qodeflow-wave-letter{display:inline-block;transform-origin:50% 80%;will-change:transform;animation:qodeflow-gravity-break 9s cubic-bezier(.22,.61,.36,1) infinite;animation-delay:calc(var(--wave-index)*105ms)}
-.qodeflow-wordmark-footer .qodeflow-wave-letter{animation:none;will-change:auto;transform:none}
 .qodeflow-wave-letter:nth-child(1){--scatter-x:-13px;--scatter-y:17px;--scatter-rotate:-24deg}
 .qodeflow-wave-letter:nth-child(2){--scatter-x:8px;--scatter-y:24px;--scatter-rotate:18deg}
 .qodeflow-wave-letter:nth-child(3){--scatter-x:-7px;--scatter-y:-19px;--scatter-rotate:28deg}
@@ -26,14 +25,15 @@
 .qodeflow-wordmark-footer{gap:8px}
 .qodeflow-wordmark-footer .qodeflow-wordmark-symbol{flex-basis:51px;width:51px;height:35px}
 .qodeflow-wordmark-footer .qodeflow-wordmark-symbol img{width:153px;height:34.3px}
-.qodeflow-wordmark-footer .qodeflow-wordmark-name{font-size:22px;letter-spacing:-1.@keyframes qodeflow-gravity-break{
+.qodeflow-wordmark-footer .qodeflow-wordmark-name{font-size:22px;letter-spacing:-1.1px}
+.qodeflow-wordmark-footer .qodeflow-wordmark-caption{font-size:6px;letter-spacing:2.65px}
+.qodeflow-wordmark-footer .qodeflow-wave-letter{animation:none;will-change:auto;transform:none}
+@keyframes qodeflow-gravity-break{
   0%,10%,100%{transform:translate3d(0,0,0) rotate(0) scale(1)}
   19%{transform:translate3d(calc(var(--scatter-x)*.14),calc(var(--scatter-y)*.38),0) rotate(calc(var(--scatter-rotate)*.28)) scale(.985)}
   25%{transform:translate3d(calc(var(--scatter-x)*.28),calc(var(--scatter-y)*.55),0) rotate(calc(var(--scatter-rotate)*.42)) scale(.97)}
   31%{transform:translate3d(calc(var(--scatter-x)*.2),calc(var(--scatter-y)*.24),0) rotate(calc(var(--scatter-rotate)*.2)) scale(1.01)}
   39%,46%{transform:translate3d(0,0,0) rotate(0) scale(1)}
-}scatter-rotate)*.42)) scale(1.04)}
-  80%,88%{transform:translate3d(0,0,0) rotate(0) scale(1)}
 }
 @media(prefers-reduced-motion:reduce){.qodeflow-wave-letter{animation:none;will-change:auto}}
 
