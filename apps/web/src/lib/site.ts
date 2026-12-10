@@ -22,7 +22,7 @@ const normalizePhoneHref = (phone: string): string => {
 };
 
 const WHATSAPP_PREFILL_MESSAGE =
-  "Hi Qodeflow Technologies, I'm interested in discussing a project";
+  "Hi QodeFlow Innovation Engine, I'm interested in discussing a project";
 
 const WHATSAPP_BASE_URL = "https://wa.me/919798413263";
 const DEFAULT_CONTACT_PHONE = "+91 9798413263";
@@ -43,7 +43,7 @@ const PLACEHOLDER_SOCIAL_URLS: Record<SocialPlatform, string> = {
 const contactPhone = trimEnv(process.env.NEXT_PUBLIC_CONTACT_PHONE) ?? DEFAULT_CONTACT_PHONE;
 
 export const siteConfig = {
-  name: "Qodeflow Technologies",
+  name: "QodeFlow Innovation Engine",
   tagline: "Engineering What’s Next",
   description:
     "Engineering digital experiences and intelligent software that move businesses forward",
