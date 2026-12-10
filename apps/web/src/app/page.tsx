@@ -67,59 +67,30 @@ export default function Home() {
     <section id="approach" className="container approach-section"><div className="eyebrow">A thoughtful process</div><div className="approach-grid"><h2>Clear thinking<br/>Careful building</h2><p className="muted">Good software starts with understanding the problem. We discover what matters, define the right solution, build with care and keep improving after launch</p></div></section>
     <section id="pricing" className="pricing-overview-section" aria-labelledby="pricing-overview-heading"><div className="container"><div className="pricing-overview-header"><div><div className="eyebrow">Transparent pricing</div><h2 id="pricing-overview-heading">Thoughtful solutions, clear pricing</h2></div><p className="muted">Flexible starting points for businesses at every stage. Final pricing depends on your requirements and project scope</p></div><div className="pricing-preview-grid">{pricingPreviews.map((item) => (<article className="pricing-preview-card" key={item.title}><h3>{item.title}</h3><p className="pricing-preview-price">{item.price}</p></article>))}</div><div className="pricing-overview-actions"><Link href="/pricing" className="pricing-overview-link">View all pricing <span aria-hidden="true">→</span></Link></div></div></section>
     <section id="contact" className="contact-section" aria-labelledby="contact-heading">
-      <div className="container contact-grid">
-        <div className="contact-intro">
-          <h2 id="contact-heading">
-            Have an idea?
-            <br />
-            <span>Let’s make it real</span>
-          </h2>
-          <p className="contact-supporting">
-            From the first conversation to the final launch, we help turn ambitious ideas into
-            reliable digital products
-          </p>
-          <div className="contact-actions">
-            <a
-              className="button"
-              href={siteConfig.whatsappConversationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Start a conversation <span aria-hidden="true">↗</span>
-            </a>
-            <a className="button button-ghost" href={`mailto:${siteConfig.email}`}>
-              Send an email <span aria-hidden="true">↗</span>
-            </a>
-          </div>
+      <div className="container contact-shell">
+        <div className="contact-topline"><span>QODEFLOW / CONTACT</span><span>LET’S CREATE WHAT’S NEXT <i aria-hidden="true">↗</i></span></div>
+        <div className="contact-hero">
+          <h2 id="contact-heading">Let’s build<br /><span>something meaningful.</span></h2>
+          <div className="contact-orbit-art" aria-hidden="true"><span /><span /><span /><b>Q</b></div>
         </div>
-
-        <div className="contact-channels-panel" aria-label="Direct contact channels">
-          <a
-            className="contact-option-link"
-            href={siteConfig.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span className="contact-option-icon-wrap">
-              <WhatsAppIcon className="contact-option-icon" />
-            </span>
-            <span className="contact-option-meta">
-              <span className="contact-option-label">WhatsApp</span>
-              <span className="contact-option-value">{siteConfig.contactPhone}</span>
-            </span>
-            <span className="contact-option-arrow" aria-hidden="true">↗</span>
-          </a>
-
-          <a className="contact-option-link" href={`mailto:${siteConfig.email}`}>
-            <span className="contact-option-icon-wrap">
-              <MailIcon className="contact-option-icon" />
-            </span>
-            <span className="contact-option-meta">
-              <span className="contact-option-label">Email</span>
-              <span className="contact-option-value">{siteConfig.email}</span>
-            </span>
-            <span className="contact-option-arrow" aria-hidden="true">↗</span>
-          </a>
+        <div className="contact-lower">
+          <div className="contact-message">
+            <div className="eyebrow">DROP US A LINE</div>
+            <p>Have a product idea, a business challenge, or a project in mind? Tell us what you’re imagining. We’d love to hear about it.</p>
+            <a className="contact-primary-link" href={siteConfig.whatsappConversationUrl} target="_blank" rel="noopener noreferrer">Start a conversation <span aria-hidden="true">↗</span></a>
+          </div>
+          <div className="contact-details">
+            <div className="contact-detail-group">
+              <span className="contact-detail-label">CONTACT DETAILS</span>
+              <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}<span aria-hidden="true">↗</span></a>
+              <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer">{siteConfig.contactPhone}<span aria-hidden="true">↗</span></a>
+            </div>
+            <div className="contact-detail-group">
+              <span className="contact-detail-label">FOLLOW QODEFLOW</span>
+              <div className="contact-social-links">{siteConfig.socialLinks.map((social) => <a key={social.platform} href={social.href} target="_blank" rel="noopener noreferrer">{social.label}<span aria-hidden="true">↗</span></a>)}</div>
+            </div>
+            <div className="contact-detail-note"><span className="contact-status-dot" /> OPEN TO SELECT PROJECTS</div>
+          </div>
         </div>
       </div>
     </section>
