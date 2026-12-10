@@ -1,5 +1,6 @@
 import Link from "next/link";
 import HeroGalaxy from "../components/HeroGalaxy";
+import RotatingHeroHeadline from "../components/RotatingHeroHeadline";
 import { siteConfig } from "../lib/site";
 
 const pricingPreviews = [
@@ -46,7 +47,7 @@ export default function Home() {
       <HeroGalaxy />
       <div className="container hero-content">
       <div className="eyebrow">Software development · Digital solutions</div>
-      <h1>Engineering<br/><span>what’s next</span></h1>
+      <RotatingHeroHeadline />
       <div className="hero-bottom"><p className="muted">We turn ambitious ideas into reliable digital products. From custom web platforms to intelligent software, we build technology that moves businesses forward</p><a className="button" href="#work">Explore our work <span aria-hidden>↓</span></a></div>
       </div>
     </section>
