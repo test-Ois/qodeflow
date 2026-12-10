@@ -48,7 +48,10 @@ export default function Home() {
       <div className="container hero-content">
       <div className="eyebrow">Software development · Digital solutions</div>
       <RotatingHeroHeadline />
-      <div className="hero-bottom"><p className="muted">We create reliable digital products through thoughtful design and modern engineering</p></div>
+      <div className="hero-bottom">
+        <p className="muted">We create reliable digital products through thoughtful design and modern engineering</p>
+        <Link href="#work" className="hero-explore-link">Explore QodeFlow <span aria-hidden="true">↗</span></Link>
+      </div>
       </div>
     </section>
     <section id="work" className="work-section"><div className="container">
