@@ -8,7 +8,7 @@ type QodeflowWordmarkProps = {
 
 export default function QodeflowWordmark({ className = "" }: QodeflowWordmarkProps) {
   return (
-    <span className={`qodeflow-wordmark ${className}`.trim()} aria-label="Qodeflow Technologies">
+    <span className={`qodeflow-wordmark ${className}`.trim()} aria-label="Qodeflow Innovation Engine">
       <span className="qodeflow-wordmark-symbol" aria-hidden="true">
         <img src="/qodeflow-logo.svg" alt="" />
       </span>
@@ -24,7 +24,7 @@ export default function QodeflowWordmark({ className = "" }: QodeflowWordmarkPro
             </span>
           ))}
         </span>
-        <span className="qodeflow-wordmark-caption">TECHNOLOGIES</span>
+        <span className="qodeflow-wordmark-caption">INNOVATION ENGINE</span>
       </span>
     </span>
   );
