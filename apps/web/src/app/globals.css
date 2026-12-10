@@ -157,3 +157,30 @@
 .hero-explore-link:hover span,.hero-explore-link:focus-visible span{color:#f5f5f5;transform:translate(3px,-3px)}
 @media(max-width:959px){.hero-explore-link{margin-top:4px}}
 @media(prefers-reduced-motion:reduce){.hero-explore-link,.hero-explore-link span{transition:none}}
+
+
+/* Qodeflow scroll reveal — subtle blur, lift and stagger */
+html.scroll-reveal-ready [data-scroll-reveal]{
+  opacity:0;
+  filter:blur(8px);
+  transform:translate3d(0,24px,0);
+  transition:opacity .82s cubic-bezier(.2,.7,.2,1),filter .82s cubic-bezier(.2,.7,.2,1),transform .82s cubic-bezier(.2,.7,.2,1);
+  will-change:opacity,filter,transform;
+}
+html.scroll-reveal-ready [data-scroll-reveal].is-revealed{
+  opacity:1;
+  filter:blur(0);
+  transform:translate3d(0,0,0);
+  will-change:auto;
+}
+html.scroll-reveal-ready [data-reveal-stagger] > [data-scroll-reveal]:nth-child(2){transition-delay:120ms}
+html.scroll-reveal-ready [data-reveal-stagger] > [data-scroll-reveal]:nth-child(3){transition-delay:240ms}
+html.scroll-reveal-ready [data-reveal-stagger] > [data-scroll-reveal]:nth-child(4){transition-delay:360ms}
+html.scroll-reveal-ready [data-reveal-stagger] > [data-scroll-reveal]:nth-child(5){transition-delay:480ms}
+html.scroll-reveal-ready [data-reveal-stagger] > [data-scroll-reveal]:nth-child(6){transition-delay:600ms}
+@media(max-width:760px){
+  html.scroll-reveal-ready [data-scroll-reveal]{filter:blur(5px);transform:translate3d(0,16px,0);transition-duration:.68s}
+}
+@media(prefers-reduced-motion:reduce){
+  html.scroll-reveal-ready [data-scroll-reveal]{opacity:1;filter:none;transform:none;transition:none;will-change:auto}
+}
