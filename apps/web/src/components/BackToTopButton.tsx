@@ -1,12 +1,17 @@
 "use client";
 
+import { useLenis } from "lenis/react";
+
 export default function BackToTopButton() {
+  const lenis = useLenis();
+
   const handleScrollTop = () => {
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({
-      top: 0,
-      behavior: reducedMotion ? "auto" : "smooth",
-    });
+    if (lenis) {
+      lenis.scrollTo(0);
+      return;
+    }
+
+    window.scrollTo({ top: 0, behavior: "auto" });
   };
 
   return (
