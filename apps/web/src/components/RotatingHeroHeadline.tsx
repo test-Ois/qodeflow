@@ -9,15 +9,15 @@ const headlines = [
   "Turning Ideas Into Reality",
 ];
 
-const LETTER_STAGGER_MS = 38;
-const HOLD_AFTER_REVEAL_MS = 1900;
+const LETTER_STAGGER_MS = 30;
+const HOLD_AFTER_REVEAL_MS = 2100;
 
 export default function RotatingHeroHeadline() {
   const [activeIndex, setActiveIndex] = useState(0);
   const phrase = headlines[activeIndex];
 
   useEffect(() => {
-    const revealDuration = phrase.length * LETTER_STAGGER_MS + 650;
+    const revealDuration = phrase.length * LETTER_STAGGER_MS + 780;
     const timeout = window.setTimeout(() => {
       setActiveIndex((current) => (current + 1) % headlines.length);
     }, revealDuration + HOLD_AFTER_REVEAL_MS);
