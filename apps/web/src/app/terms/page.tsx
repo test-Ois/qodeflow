@@ -5,20 +5,20 @@ import { siteConfig } from "../../lib/site";
 export const metadata: Metadata = {
   title: "Terms & Conditions",
   description:
-    "Terms governing use of the Qodeflow Technologies website and general engagement principles",
+    "Terms governing use of the QodeFlow Innovation Engine website and general engagement principles",
 };
 
 const sections = [
   {
     title: "1. Acceptance of Terms",
     body: [
-      "By accessing or using the Qodeflow Technologies website, you agree to comply with these Terms & Conditions and all applicable laws. If you do not agree with these terms, please refrain from using the site",
+      "By accessing or using the QodeFlow Innovation Engine website, you agree to comply with these Terms & Conditions and all applicable laws. If you do not agree with these terms, please refrain from using the site",
     ],
   },
   {
     title: "2. Intellectual Property",
     body: [
-      "All original visual assets, brand marks, copy, source code and design systems displayed on this website belong to Qodeflow Technologies unless otherwise noted. Illustrative portfolio visuals represent conceptual and client-authorized project overviews and may not be reproduced without permission",
+      "All original visual assets, brand marks, copy, source code and design systems displayed on this website belong to QodeFlow Innovation Engine unless otherwise noted. Illustrative portfolio visuals represent conceptual and client-authorized project overviews and may not be reproduced without permission",
     ],
   },
   {
@@ -36,7 +36,7 @@ const sections = [
   {
     title: "5. Limitation of Liability",
     body: [
-      "This website is provided on an “as is” and “as available” basis without warranties of any kind, express or implied. To the fullest extent permitted by law, Qodeflow Technologies is not liable for indirect, incidental or consequential damages arising from your use of this website",
+      "This website is provided on an “as is” and “as available” basis without warranties of any kind, express or implied. To the fullest extent permitted by law, QodeFlow Innovation Engine is not liable for indirect, incidental or consequential damages arising from your use of this website",
     ],
   },
   {
@@ -56,14 +56,14 @@ export default function TermsPage() {
         </Link>
 
         <header className="legal-header">
-          <div className="eyebrow">Legal · Qodeflow Technologies</div>
+          <div className="eyebrow">Legal · QodeFlow Innovation Engine</div>
           <h1>Terms &amp; Conditions</h1>
           <p className="legal-updated">Last updated: December 10, 2026</p>
         </header>
 
         <div className="legal-body">
           <p className="legal-lead">
-            These Terms &amp; Conditions govern access to the Qodeflow Technologies website and
+            These Terms &amp; Conditions govern access to the QodeFlow Innovation Engine website and
             outline how our digital services and materials are presented online
           </p>
 
