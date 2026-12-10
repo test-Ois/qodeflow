@@ -598,7 +598,7 @@ function createMulberry32(seed: number): () => number {
 }
 
 function createRadialGlowTexture(stops: Array<[number, string]>): THREE.CanvasTexture {
-  const size = 256;
+  const size = 512;
   const canvas = document.createElement("canvas");
   canvas.width = size;
   canvas.height = size;
