@@ -49,7 +49,7 @@ export default function SiteHeader() {
       <nav className="container nav-row" aria-label="Primary navigation">
         <Link
           href="/"
-          aria-label="Qodeflow Technologies home"
+          aria-label="QodeFlow Innovation Engine home"
           className="brand"
           onClick={() => setMenuOpen(false)}
         >
@@ -153,7 +153,7 @@ export default function SiteHeader() {
                 </Link>
               </div>
 
-              <div className="mobile-menu-caption">QODEFLOW TECHNOLOGIES · DIGITAL SOLUTIONS</div>
+              <div className="mobile-menu-caption">QODEFLOW INNOVATION ENGINE · DIGITAL SOLUTIONS</div>
             </motion.nav>
           </motion.div>
         )}
