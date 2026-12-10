@@ -5,14 +5,14 @@ import { siteConfig } from "../../lib/site";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How Qodeflow Technologies collects, uses and safeguards information shared through our website and direct inquiries",
+    "How QodeFlow Innovation Engine collects, uses and safeguards information shared through our website and direct inquiries",
 };
 
 const sections = [
   {
     title: "1. Information We Collect",
     body: [
-      "We collect only the information you voluntarily share with us when contacting Qodeflow Technologies by email, phone or project inquiry, such as your name, company name, email address, phone number and project details",
+      "We collect only the information you voluntarily share with us when contacting QodeFlow Innovation Engine by email, phone or project inquiry, such as your name, company name, email address, phone number and project details",
       "Our public website does not require user registration and does not use invasive third-party advertising trackers",
     ],
   },
@@ -52,14 +52,14 @@ export default function PrivacyPolicyPage() {
         </Link>
 
         <header className="legal-header">
-          <div className="eyebrow">Legal · Qodeflow Technologies</div>
+          <div className="eyebrow">Legal · QodeFlow Innovation Engine</div>
           <h1>Privacy Policy</h1>
           <p className="legal-updated">Last updated: December 10, 2026</p>
         </header>
 
         <div className="legal-body">
           <p className="legal-lead">
-            Qodeflow Technologies respects your privacy. This Privacy Policy explains how we handle
+            QodeFlow Innovation Engine respects your privacy. This Privacy Policy explains how we handle
             information shared with us through our website and direct client communications
           </p>
 
