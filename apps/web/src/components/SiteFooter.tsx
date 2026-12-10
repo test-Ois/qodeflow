@@ -20,7 +20,7 @@ export default function SiteFooter() {
       <div className="container">
         <div className="footer-grid">
           <div className="footer-brand">
-            <Link href="/" aria-label="Qodeflow Technologies home" className="footer-logo">
+            <Link href="/" aria-label="QodeFlow Innovation Engine home" className="footer-logo">
               <QodeflowWordmark className="qodeflow-wordmark-footer" />
             </Link>
             <p className="footer-tagline">{siteConfig.tagline}</p>
