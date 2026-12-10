@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { MailIcon, WhatsAppIcon } from "../components/BrandIcons";
 import HeroGalaxy from "../components/HeroGalaxy";
 import { siteConfig } from "../lib/site";
 
@@ -68,29 +67,16 @@ export default function Home() {
     <section id="pricing" className="pricing-overview-section" aria-labelledby="pricing-overview-heading"><div className="container"><div className="pricing-overview-header"><div><div className="eyebrow">Transparent pricing</div><h2 id="pricing-overview-heading">Thoughtful solutions, clear pricing</h2></div><p className="muted">Flexible starting points for businesses at every stage. Final pricing depends on your requirements and project scope</p></div><div className="pricing-preview-grid">{pricingPreviews.map((item) => (<article className="pricing-preview-card" key={item.title}><h3>{item.title}</h3><p className="pricing-preview-price">{item.price}</p></article>))}</div><div className="pricing-overview-actions"><Link href="/pricing" className="pricing-overview-link">View all pricing <span aria-hidden="true">→</span></Link></div></div></section>
     <section id="contact" className="contact-section" aria-labelledby="contact-heading">
       <div className="container contact-shell">
-        <div className="contact-topline"><span>QODEFLOW / CONTACT</span><span>LET’S CREATE WHAT’S NEXT <i aria-hidden="true">↗</i></span></div>
-        <div className="contact-hero">
-          <h2 id="contact-heading">Let’s build<br /><span>something meaningful.</span></h2>
-          <div className="contact-orbit-art" aria-hidden="true"><span /><span /><span /><b>Q</b></div>
-        </div>
-        <div className="contact-lower">
-          <div className="contact-message">
-            <div className="eyebrow">DROP US A LINE</div>
-            <p>Have a product idea, a business challenge, or a project in mind? Tell us what you’re imagining. We’d love to hear about it.</p>
-            <a className="contact-primary-link" href={siteConfig.whatsappConversationUrl} target="_blank" rel="noopener noreferrer">Start a conversation <span aria-hidden="true">↗</span></a>
-          </div>
-          <div className="contact-details">
-            <div className="contact-detail-group">
-              <span className="contact-detail-label">CONTACT DETAILS</span>
-              <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}<span aria-hidden="true">↗</span></a>
-              <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer">{siteConfig.contactPhone}<span aria-hidden="true">↗</span></a>
-            </div>
-            <div className="contact-detail-group">
-              <span className="contact-detail-label">FOLLOW QODEFLOW</span>
-              <div className="contact-social-links">{siteConfig.socialLinks.map((social) => <a key={social.platform} href={social.href} target="_blank" rel="noopener noreferrer">{social.label}<span aria-hidden="true">↗</span></a>)}</div>
-            </div>
-            <div className="contact-detail-note"><span className="contact-status-dot" /> OPEN TO SELECT PROJECTS</div>
-          </div>
+        <div className="contact-eyebrow">QODEFLOW <span>—</span> LET’S TALK</div>
+        <h2 id="contact-heading">Have an idea?<br /><span>Let’s make it happen.</span></h2>
+        <p className="contact-supporting">Have a project in mind? Let’s discuss your vision and turn it into a reliable digital experience.</p>
+        <div className="contact-actions">
+          <a className="contact-action contact-action-primary" href={siteConfig.whatsappConversationUrl} target="_blank" rel="noopener noreferrer">
+            <span><strong>Start a conversation</strong><small>Let’s discuss your project</small></span><span className="contact-action-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a className="contact-action contact-action-secondary" href={`mailto:${siteConfig.email}`}>
+            <span><strong>Send an email</strong><small>Share your requirements</small></span><span className="contact-action-arrow" aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
     </section>
