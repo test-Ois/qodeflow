@@ -11,7 +11,8 @@
 .qodeflow-wordmark-symbol img{position:absolute;left:0;top:0;display:block;width:174px;height:39px;max-width:none;object-fit:fill}
 .qodeflow-wordmark-type{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}
 .qodeflow-wordmark-name{display:flex;align-items:center;font-size:25px;line-height:1;font-weight:600;letter-spacing:-1.25px}
-.qodeflow-wave-letter{display:inline-block;transform-origin:50% 80%;will-change:transform;animation:qodeflow-gravity-break 7.2s cubic-bezier(.2,.75,.25,1) infinite;animation-delay:calc(var(--wave-index)*150ms)}
+.qodeflow-wave-letter{display:inline-block;transform-origin:50% 80%;will-change:transform;animation:qodeflow-gravity-break 9s cubic-bezier(.22,.61,.36,1) infinite;animation-delay:calc(var(--wave-index)*105ms)}
+.qodeflow-wordmark-footer .qodeflow-wave-letter{animation:none;will-change:auto;transform:none}
 .qodeflow-wave-letter:nth-child(1){--scatter-x:-13px;--scatter-y:17px;--scatter-rotate:-24deg}
 .qodeflow-wave-letter:nth-child(2){--scatter-x:8px;--scatter-y:24px;--scatter-rotate:18deg}
 .qodeflow-wave-letter:nth-child(3){--scatter-x:-7px;--scatter-y:-19px;--scatter-rotate:28deg}
@@ -25,18 +26,13 @@
 .qodeflow-wordmark-footer{gap:8px}
 .qodeflow-wordmark-footer .qodeflow-wordmark-symbol{flex-basis:51px;width:51px;height:35px}
 .qodeflow-wordmark-footer .qodeflow-wordmark-symbol img{width:153px;height:34.3px}
-.qodeflow-wordmark-footer .qodeflow-wordmark-name{font-size:22px;letter-spacing:-1.1px}
-.qodeflow-wordmark-footer .qodeflow-wordmark-caption{font-size:6px;letter-spacing:2.65px}
-@keyframes qodeflow-gravity-break{
-  0%,8%,100%{transform:translate3d(0,0,0) rotate(0) scale(1)}
-  16%{transform:translate3d(calc(var(--scatter-x)*.22),calc(var(--scatter-y)*.7),0) rotate(calc(var(--scatter-rotate)*.55)) scale(.96)}
-  21%{transform:translate3d(calc(var(--scatter-x)*.38),calc(var(--scatter-y)*.42),0) rotate(calc(var(--scatter-rotate)*.34)) scale(1.02)}
-  27%{transform:translate3d(calc(var(--scatter-x)*.55),var(--scatter-y),0) rotate(var(--scatter-rotate)) scale(.91)}
-  34%{transform:translate3d(calc(var(--scatter-x)*.28),calc(var(--scatter-y)*.35),0) rotate(calc(var(--scatter-rotate)*.45)) scale(1.03)}
-  42%,49%{transform:translate3d(0,0,0) rotate(0) scale(1)}
-  58%{transform:translate3d(calc(var(--scatter-x)*-.3),calc(var(--scatter-y)*-.45),0) rotate(calc(var(--scatter-rotate)*-.45)) scale(.97)}
-  65%{transform:translate3d(var(--scatter-x),calc(var(--scatter-y)*.82),0) rotate(var(--scatter-rotate)) scale(.9)}
-  72%{transform:translate3d(calc(var(--scatter-x)*.5),calc(var(--scatter-y)*.25),0) rotate(calc(var(--scatter-rotate)*.42)) scale(1.04)}
+.qodeflow-wordmark-footer .qodeflow-wordmark-name{font-size:22px;letter-spacing:-1.@keyframes qodeflow-gravity-break{
+  0%,10%,100%{transform:translate3d(0,0,0) rotate(0) scale(1)}
+  19%{transform:translate3d(calc(var(--scatter-x)*.14),calc(var(--scatter-y)*.38),0) rotate(calc(var(--scatter-rotate)*.28)) scale(.985)}
+  25%{transform:translate3d(calc(var(--scatter-x)*.28),calc(var(--scatter-y)*.55),0) rotate(calc(var(--scatter-rotate)*.42)) scale(.97)}
+  31%{transform:translate3d(calc(var(--scatter-x)*.2),calc(var(--scatter-y)*.24),0) rotate(calc(var(--scatter-rotate)*.2)) scale(1.01)}
+  39%,46%{transform:translate3d(0,0,0) rotate(0) scale(1)}
+}scatter-rotate)*.42)) scale(1.04)}
   80%,88%{transform:translate3d(0,0,0) rotate(0) scale(1)}
 }
 @media(prefers-reduced-motion:reduce){.qodeflow-wave-letter{animation:none;will-change:auto}}
