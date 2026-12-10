@@ -11,7 +11,7 @@
 .qodeflow-wordmark-symbol img{position:absolute;left:0;top:0;display:block;width:174px;height:39px;max-width:none;object-fit:fill}
 .qodeflow-wordmark-type{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}
 .qodeflow-wordmark-name{display:flex;align-items:center;font-size:25px;line-height:1;font-weight:600;letter-spacing:-1.25px}
-.qodeflow-wave-letter{display:inline-block;transform-origin:50% 80%;will-change:transform;animation:qodeflow-gravity-break 4.8s cubic-bezier(.2,.75,.25,1) infinite;animation-delay:calc(var(--wave-index)*110ms)}
+.qodeflow-wave-letter{display:inline-block;transform-origin:50% 80%;will-change:transform;animation:qodeflow-gravity-break 7.2s cubic-bezier(.2,.75,.25,1) infinite;animation-delay:calc(var(--wave-index)*150ms)}
 .qodeflow-wave-letter:nth-child(1){--scatter-x:-13px;--scatter-y:17px;--scatter-rotate:-24deg}
 .qodeflow-wave-letter:nth-child(2){--scatter-x:8px;--scatter-y:24px;--scatter-rotate:18deg}
 .qodeflow-wave-letter:nth-child(3){--scatter-x:-7px;--scatter-y:-19px;--scatter-rotate:28deg}
