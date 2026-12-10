@@ -43,7 +43,8 @@ export default function SiteHeader() {
   const animationDuration = reduceMotion ? 0 : 0.28;
 
   return (
-    <header className={`site-header${menuOpen ? " site-header-menu-open" : ""}`}>
+    <>
+      <header className={`site-header${menuOpen ? " site-header-menu-open" : ""}`}>
       <nav className="container nav-row" aria-label="Primary navigation">
         <Link
           href="/"
@@ -84,6 +85,8 @@ export default function SiteHeader() {
           <span />
         </button>
       </nav>
+
+    </header>
 
       <AnimatePresence>
         {menuOpen && (
@@ -154,6 +157,6 @@ export default function SiteHeader() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }
