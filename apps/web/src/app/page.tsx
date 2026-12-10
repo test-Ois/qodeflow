@@ -64,7 +64,25 @@ export default function Home() {
       <div className="service-grid">{services.map(s=><article className="service-item" key={s.title}><div className="service-image"><img src={s.image} alt={s.alt} loading="lazy" decoding="async" sizes="(max-width: 760px) 100vw, 50vw" /></div><h3>{s.title}</h3><p className="muted">{s.text}</p><div className="service-detail">{s.detail}</div></article>)}</div>
     </div></section>
     <section id="approach" className="container approach-section"><div className="eyebrow">A thoughtful process</div><div className="approach-grid"><h2>Clear thinking<br/>Careful building</h2><p className="muted">Good software starts with understanding the problem. We discover what matters, define the right solution, build with care and keep improving after launch</p></div></section>
-    <section id="pricing" className="pricing-overview-section" aria-labelledby="pricing-overview-heading"><div className="container"><div className="pricing-overview-header"><div><div className="eyebrow">Transparent pricing</div><h2 id="pricing-overview-heading">Thoughtful solutions, clear pricing</h2></div><p className="muted">Flexible starting points for businesses at every stage. Final pricing depends on your requirements and project scope</p></div><div className="pricing-preview-grid">{pricingPreviews.map((item) => (<article className="pricing-preview-card" key={item.title}><h3>{item.title}</h3><p className="pricing-preview-price">{item.price}</p></article>))}</div><div className="pricing-overview-actions"><Link href="/pricing" className="pricing-overview-link">View all pricing <span aria-hidden="true">→</span></Link></div></div></section>
+    <section id="pricing" className="pricing-overview-section" aria-labelledby="pricing-overview-heading">
+      <div className="container">
+        <div className="pricing-overview-kicker"><span>QODEFLOW / INVESTMENT</span><span>01 — 03</span></div>
+        <div className="pricing-overview-header">
+          <div><div className="eyebrow">SERVICES &amp; STARTING PRICES</div><h2 id="pricing-overview-heading">Thoughtful solutions<br /><span>Clear pricing</span></h2></div>
+          <p className="muted">Flexible starting points for businesses at every stage, with the scope shaped around what you actually need</p>
+        </div>
+        <div className="pricing-preview-grid">
+          {pricingPreviews.map((item, index) => (
+            <article className={`pricing-preview-card pricing-preview-card-${index + 1}`} key={item.title}>
+              <div className="pricing-preview-card-top"><span>0{index + 1} / QODEFLOW</span><span aria-hidden="true">↗</span></div>
+              <div className="pricing-preview-card-body"><h3>{item.title}</h3><p className="pricing-preview-price"><small>Starting at</small>{item.price.replace("Starting at ", "")}</p></div>
+              <div className="pricing-preview-card-bottom"><span>{["Web experiences","Built around your workflow","Products made to scale"][index]}</span><span className="pricing-preview-line" /></div>
+            </article>
+          ))}
+        </div>
+        <div className="pricing-overview-actions"><Link href="/pricing" className="pricing-overview-link">Explore all pricing <span aria-hidden="true">↗</span></Link></div>
+      </div>
+    </section>
     <section id="contact" className="contact-section" aria-labelledby="contact-heading">
       <div className="container contact-shell">
         <div className="contact-eyebrow">QODEFLOW <span>—</span> LET’S TALK</div>
