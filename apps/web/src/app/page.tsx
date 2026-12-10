@@ -48,7 +48,7 @@ export default function Home() {
       <div className="container hero-content">
       <div className="eyebrow">Software development · Digital solutions</div>
       <RotatingHeroHeadline />
-      <div className="hero-bottom"><p className="muted">We turn ambitious ideas into reliable digital products. From custom web platforms to intelligent software, we build technology that moves businesses forward</p></div>
+      <div className="hero-bottom"><p className="muted">We build thoughtful digital products that move businesses forward</p></div>
       </div>
     </section>
     <section id="work" className="work-section"><div className="container">
