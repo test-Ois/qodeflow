@@ -5,6 +5,7 @@ import { useLenis } from "lenis/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import QodeflowWordmark from "./QodeflowWordmark";
 
 const navigation = [
   { label: "Work", href: "/#work" },
@@ -52,7 +53,7 @@ export default function SiteHeader() {
           className="brand"
           onClick={() => setMenuOpen(false)}
         >
-          <img src="/qodeflow-logo.svg" alt="Qodeflow Technologies" />
+          <QodeflowWordmark className="qodeflow-wordmark-nav" />
         </Link>
 
         <div className="nav-links">
