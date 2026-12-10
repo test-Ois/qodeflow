@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 const headlines = [
   "Engineering What's Next",
   "Building Digital Experiences",
-  "Creating Intelligent Software",
   "Turning Ideas Into Reality",
 ];
 
