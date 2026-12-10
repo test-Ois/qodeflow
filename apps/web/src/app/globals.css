@@ -74,3 +74,22 @@
 @media(max-width:760px){.nav-row{height:68px;gap:14px}.qodeflow-wordmark-nav{transform:scale(.86);transform-origin:left center}.nav-links,.nav-project-cta{display:none}.mobile-menu-toggle{display:flex}.mobile-menu-backdrop{inset:68px 0 0}}
 @media(max-width:380px){.mobile-menu-panel{padding:26px 18px 22px}.mobile-menu-bottom{align-items:flex-start;flex-direction:column}.mobile-menu-cta{width:100%}.mobile-menu-link{font-size:28px}}
 @media(prefers-reduced-motion:reduce){.mobile-menu-toggle span,.mobile-menu-arrow,.mobile-menu-link{transition:none}}
+
+/* Keep touch scrolling lightweight: no hover transforms or image zoom on touch devices. */
+@media (hover: none) and (pointer: coarse) {
+  .service-item,
+  .project-card,
+  .service-image img,
+  .project-image img {
+    transition: none;
+  }
+  .service-item:hover,
+  .project-card:hover {
+    transform: none;
+  }
+  .service-item:hover .service-image img,
+  .project-card:hover .project-image img {
+    transform: none;
+    filter: saturate(.72);
+  }
+}
