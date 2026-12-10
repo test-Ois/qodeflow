@@ -1,12 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
-
 export default function ErrorPage({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
-  useEffect(() => {
-    // Keep production error details out of the UI; Next.js handles server-side reporting.
-  }, []);
-
   return (
     <main className="system-error-page">
       <div className="system-error-orbit" aria-hidden="true" />
