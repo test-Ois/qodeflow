@@ -27,15 +27,15 @@ export default function HeroGalaxy() {
         let renderer: InstanceType<typeof THREE.WebGLRenderer>;
         try {
           renderer = new THREE.WebGLRenderer({
-            antialias: window.matchMedia("(min-width: 768px)").matches,
+            antialias: true,
             alpha: true,
-            powerPreference: "low-power",
+            powerPreference: "high-performance",
           });
         } catch {
           return;
         }
 
-        const pixelRatio = Math.min(window.devicePixelRatio || 1, window.matchMedia("(max-width: 767px)").matches ? 1.25 : 1.5);
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, 3);
         renderer.setPixelRatio(pixelRatio);
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.AgXToneMapping;
