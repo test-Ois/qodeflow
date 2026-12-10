@@ -8,9 +8,9 @@ const headlines = [
   "Turning Ideas Into Reality",
 ];
 
-const LETTER_STAGGER_MS = 46;
-const LETTER_DURATION_MS = 980;
-const HOLD_AFTER_REVEAL_MS = 2600;
+const LETTER_STAGGER_MS = 78;
+const LETTER_DURATION_MS = 1150;
+const HOLD_AFTER_REVEAL_MS = 2800;
 
 export default function RotatingHeroHeadline() {
   const [activeIndex, setActiveIndex] = useState(0);
