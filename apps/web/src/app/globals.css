@@ -142,7 +142,8 @@
 
 
 .hero-rotating-heading{max-width:900px;min-height:2.05em;display:flex;align-items:center;justify-content:flex-start;text-align:left;font-size:clamp(50px,5.6vw,84px);line-height:1.01;letter-spacing:-.055em;font-weight:600;margin:18px 0 22px;text-shadow:0 8px 32px rgba(0,0,0,.85),0 2px 10px rgba(0,0,0,.6)}
-.hero-rotating-phrase{display:block;max-width:100%;color:#f5f5f5;animation:heroPhraseEnter .65s cubic-bezier(.2,.75,.25,1) both}
-@keyframes heroPhraseEnter{from{opacity:0;transform:translate3d(0,24px,0);filter:blur(5px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+.hero-rotating-phrase{display:block;max-width:100%;color:#f5f5f5;white-space:normal}
+.hero-rotating-letter{display:inline-block;opacity:0;transform:translate3d(0,.42em,0);filter:blur(3px);animation:heroLetterReveal .58s cubic-bezier(.2,.72,.22,1) forwards;will-change:transform,opacity,filter}
+@keyframes heroLetterReveal{0%{opacity:0;transform:translate3d(0,.42em,0);filter:blur(3px)}65%{opacity:1;filter:blur(.3px)}100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
 @media(max-width:959px){.hero-rotating-heading{justify-content:center;text-align:center;font-size:clamp(46px,8.5vw,68px);max-width:620px;margin:16px auto 18px;min-height:2.2em}}
-@media(prefers-reduced-motion:reduce){.hero-rotating-phrase{animation:none}}
+@media(prefers-reduced-motion:reduce){.hero-rotating-letter{opacity:1;transform:none;filter:none;animation:none;will-change:auto}}
