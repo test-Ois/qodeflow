@@ -287,3 +287,19 @@
 @media(prefers-reduced-motion:reduce){
   .hero-explore-link span{animation:none}
 }
+
+
+/* Explore QodeFlow CTA — square, transparent, consistent with site buttons */
+.hero-explore-link{
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+.hero-explore-link::before{border-radius:0;}
+.hero-explore-link:hover,.hero-explore-link:focus-visible{
+  background:rgba(192,199,209,.045);
+  box-shadow:none;
+  transform:none;
+}
