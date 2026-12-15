@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 export default function ErrorPage({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
     <main className="system-error-page">
@@ -10,7 +12,7 @@ export default function ErrorPage({ reset }: { error: Error & { digest?: string 
         <p>Something didn’t load as expected. Please try again, or return to the homepage</p>
         <div className="system-error-actions">
           <button className="system-error-primary" onClick={() => reset()}>Try again <span aria-hidden="true">↻</span></button>
-          <a className="system-error-secondary" href="/">Back to homepage</a>
+          <Link className="system-error-secondary" href="/">Back to homepage</Link>
         </div>
         <span className="system-error-brand">QODEFLOW INNOVATION ENGINE</span>
       </div>

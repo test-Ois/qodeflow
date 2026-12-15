@@ -35,6 +35,7 @@ export default function HeroGalaxy() {
           return;
         }
 
+        const isCompact = container.clientWidth < 768;
         const pixelRatio = Math.min(window.devicePixelRatio || 1, 3);
         renderer.setPixelRatio(pixelRatio);
         renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -47,12 +48,12 @@ export default function HeroGalaxy() {
         canvas.setAttribute("role", "img");
         canvas.setAttribute(
           "aria-label",
-          "Interactive 3D universe with scaled Solar System planets and a distant deep-space black hole. Hover or tap any celestial body to inspect scientific details or drag to orbit the view"
+          "Interactive 3D universe with all eight Solar System planets, Earth's Moon, Saturn's rings, golden orbital light trails, and the spiral Milky Way galaxy. Hover or tap any celestial body to inspect scientific details or drag to orbit the view"
         );
         container.appendChild(canvas);
 
         const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 260);
-        const universe: UniverseContext = universeMod.buildUniverseScene(pixelRatio);
+        const universe: UniverseContext = universeMod.buildUniverseScene(pixelRatio, isCompact);
         const targetMap = new Map<string, PickTarget>();
         universe.pickTargets.forEach((t) => targetMap.set(t.telemetry.id, t));
 
@@ -133,16 +134,16 @@ export default function HeroGalaxy() {
           const offsetY = isDesktopSplit ? h * 0.015 : -h * 0.21;
           camera.setViewOffset(w, h, offsetX, offsetY, w, h);
 
-          const outerR = (universeMod.OUTERMOST_ORBIT_RADIUS + 0.35) * orbitScale;
+          const outerR = (universeMod.OUTERMOST_ORBIT_RADIUS + 0.55) * orbitScale;
           const samplePoints = [
             new THREE.Vector3(outerR, 0, 0),
             new THREE.Vector3(-outerR, 0, 0),
             new THREE.Vector3(0, 0, outerR),
             new THREE.Vector3(0, 0, -outerR),
-            new THREE.Vector3(outerR * 0.71, 0, outerR * 0.71),
-            new THREE.Vector3(-outerR * 0.71, 0, outerR * 0.71),
-            new THREE.Vector3(0, -universeMod.SUN_RADIUS * 1.4, 0),
-            new THREE.Vector3(0, universeMod.SUN_RADIUS * 1.4, 0),
+            new THREE.Vector3(outerR * 0.71, 1.25, outerR * 0.71),
+            new THREE.Vector3(-outerR * 0.71, -1.25, outerR * 0.71),
+            new THREE.Vector3(0, -universeMod.SUN_RADIUS * 1.45, 0),
+            new THREE.Vector3(0, universeMod.SUN_RADIUS * 1.45, 0),
           ];
 
           const minAllowedX = isDesktopSplit ? 0.24 : 0.04;
@@ -197,6 +198,9 @@ export default function HeroGalaxy() {
         const syncActiveTarget = (nextId: string | null) => {
           if (nextId === currentActiveId) return;
           currentActiveId = nextId;
+          if (nextId) {
+            measureSafeRect();
+          }
           const hitTarget = nextId ? targetMap.get(nextId) : undefined;
           setActiveInfo(hitTarget ? hitTarget.telemetry : null);
         };
@@ -321,14 +325,22 @@ export default function HeroGalaxy() {
           smoothParallaxX += ((reducedMotion ? 0 : pointerX) - smoothParallaxX) * 0.05;
           smoothParallaxY += ((reducedMotion ? 0 : pointerY) - smoothParallaxY) * 0.05;
 
-          const desiredAz = targetAzimuth + smoothParallaxX * 0.06;
-          const desiredEl = Math.max(0.2, Math.min(0.82, targetElevation + smoothParallaxY * 0.03));
+          const gentleAz = reducedMotion || isDragging ? 0 : Math.sin(elapsed * 0.12) * 0.032;
+          const gentleEl = reducedMotion || isDragging ? 0 : Math.cos(elapsed * 0.09) * 0.014;
+          const gentleDist = reducedMotion ? 1 : 1 + Math.sin(elapsed * 0.08) * 0.015;
+
+          const desiredAz = targetAzimuth + gentleAz + smoothParallaxX * 0.07;
+          const desiredEl = Math.max(
+            0.2,
+            Math.min(0.82, targetElevation + gentleEl + smoothParallaxY * 0.038)
+          );
 
           currentAzimuth += (desiredAz - currentAzimuth) * 0.06;
           currentElevation += (desiredEl - currentElevation) * 0.06;
 
-          const camY = baseDistance * Math.sin(currentElevation);
-          const horiz = baseDistance * Math.cos(currentElevation);
+          const effectiveDist = baseDistance * gentleDist;
+          const camY = effectiveDist * Math.sin(currentElevation);
+          const horiz = effectiveDist * Math.cos(currentElevation);
           camera.position.set(
             horiz * Math.sin(currentAzimuth),
             camY,

@@ -18,7 +18,9 @@ const navigation = [
 export default function SiteHeader() {
   const pathname = usePathname();
   const isPricing = pathname === "/pricing";
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [openPathname, setOpenPathname] = useState<string | null>(null);
+  const menuOpen = openPathname === pathname;
+  const closeMenu = () => setOpenPathname(null);
   const lenis = useLenis();
   const reduceMotion = useReducedMotion();
 
@@ -27,7 +29,7 @@ export default function SiteHeader() {
 
     lenis?.stop();
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key === "Escape") setOpenPathname(null);
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -36,10 +38,6 @@ export default function SiteHeader() {
       lenis?.start();
     };
   }, [menuOpen, lenis]);
-
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
 
   const animationDuration = reduceMotion ? 0 : 0.28;
 
@@ -51,7 +49,7 @@ export default function SiteHeader() {
           href="/"
           aria-label="QodeFlow Innovation Engine home"
           className="brand"
-          onClick={() => setMenuOpen(false)}
+          onClick={closeMenu}
         >
           <QodeflowWordmark className="qodeflow-wordmark-nav" />
         </Link>
@@ -80,7 +78,7 @@ export default function SiteHeader() {
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
-          onClick={() => setMenuOpen((open) => !open)}
+          onClick={() => setOpenPathname((cur) => (cur === pathname ? null : pathname))}
         >
           <span />
           <span />
@@ -97,7 +95,7 @@ export default function SiteHeader() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: animationDuration }}
-            onClick={() => setMenuOpen(false)}
+            onClick={closeMenu}
           >
             <motion.nav
               id="mobile-navigation"
@@ -129,7 +127,7 @@ export default function SiteHeader() {
                         href={item.href}
                         className={active ? "mobile-menu-link is-active" : "mobile-menu-link"}
                         aria-current={active ? "page" : undefined}
-                        onClick={() => setMenuOpen(false)}
+                        onClick={closeMenu}
                       >
                         <span>{item.label}</span>
                         <span className="mobile-menu-arrow" aria-hidden="true">↗</span>
@@ -147,7 +145,7 @@ export default function SiteHeader() {
                 <Link
                   className="button mobile-menu-cta"
                   href="/#contact"
-                  onClick={() => setMenuOpen(false)}
+                  onClick={closeMenu}
                 >
                   Start a project <span aria-hidden="true">↗</span>
                 </Link>
